@@ -401,12 +401,40 @@ ul.posts {
   color: #0d2c96;
 }
 
+/* Immunefi */
+.bounty {
+  margin: 3em 0;
+  text-align: left;
+}
+
+.bounty-card {
+  padding: 1.5em;
+  background: #f9f9f9;
+  border-left: 4px solid #00a;
+}
+
+.bounty-total {
+  margin: 0;
+  font-size: 1.25em;
+  color: #333;
+}
+
+.bounty-total strong {
+  color: #1a1a1a;
+}
+
+.bounty-profiles {
+  margin: 0;
+  color: #444;
+}
+
 /* Work Experience */
 .work-experience {
   margin: 3em 0;
   text-align: left;
 }
 
+.bounty h2,
 .work-experience h2 {
   font-size: 1.8em;
   margin-bottom: 1em;
@@ -579,4 +607,70 @@ ul.posts {
 
 .stat-item p {
   margin: 0.3em 0;
+}
+
+/* Stat tiles (Immunefi severities, audit statistics) */
+ul.kpi-row {
+  list-style: none;
+  margin: 0.9em 0 1em 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.6em;
+}
+
+ul.kpi-row > li {
+  margin: 0;
+  padding: 0.7em 0.9em 0.75em;
+  background: #fff;
+  border: 1px solid rgba(11, 11, 11, 0.1);
+  border-radius: 8px;
+  line-height: 1.2;
+}
+
+ul.kpi-row:last-child {
+  margin-bottom: 0;
+}
+
+.kpi-note {
+  margin: -0.3em 0 1.3em 0;
+  color: #666;
+}
+
+.kpi-label {
+  display: block;
+  font-size: 0.85em;
+  color: #666;
+}
+
+.kpi-value {
+  display: block;
+  margin-top: 0.3em;
+  font-size: 1.9em;
+  font-weight: bold;
+  color: #1a1a1a;
+}
+
+/* Severity dot beside the label; the label text names the severity */
+.kpi-critical .kpi-label::before,
+.kpi-high .kpi-label::before,
+.kpi-medium .kpi-label::before,
+.kpi-low .kpi-label::before {
+  content: "";
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-right: 0.45em;
+  border-radius: 50%;
+}
+
+.kpi-critical .kpi-label::before { background: #dc3c3d; }
+.kpi-high .kpi-label::before { background: #f18a59; }
+.kpi-medium .kpi-label::before { background: #fbb315; }
+.kpi-low .kpi-label::before { background: #9c9c9c; }
+
+@media (max-width: 560px) {
+  ul.kpi-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
