@@ -463,6 +463,11 @@ ul.posts {
   margin: 0.5em 0;
 }
 
+.job-more {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
 .job .duration {
   color: #888;
   font-style: italic;
