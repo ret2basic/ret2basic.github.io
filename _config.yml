@@ -1,6 +1,7 @@
 title: ret2basic.eth
 description: Web3 Security Researcher - Audit Reports, Portfolio, and CTF Writeups
 url: https://ret2basic.github.io
+baseurl: ""
 
 markdown: kramdown
 highlighter: rouge

@@ -1,0 +1,10 @@
+{% assign audit_count = site.data.audits.size %}
+{% assign severity_levels = 'critical,high,medium,low,informational' | split: ',' %}
+{% assign finding_count = 0 %}
+{% for record in site.data.audits %}
+  {% for level in severity_levels %}
+    {% assign finding_count = finding_count | plus: record[level] %}
+  {% endfor %}
+{% endfor %}
+{% assign platforms = site.data.audits | where_exp: 'audit', 'audit.platform' | group_by: 'platform' | sort: 'name' %}
+{% assign audit_years = site.data.audits | where_exp: 'audit', 'audit.year' | group_by: 'year' | sort: 'name' | reverse %}

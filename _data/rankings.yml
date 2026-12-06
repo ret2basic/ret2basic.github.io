@@ -1,0 +1,18 @@
+secureum:
+  - { race: 37, rank: 1 }
+  - { race: 42, rank: 2 }
+  - { race: 20, rank: 2 }
+  - { race: 27, rank: 3 }
+
+ctfs:
+  - { event: QuillCTF MetaToken, result: '#3' }
+  - { event: Blaz CTF, detail: 'Fuzzland · 2024 & 2023', result: '#4' }
+  - { event: Numen CTF, detail: '2023', result: '#4' }
+  - { event: QuillCTF Dubai, detail: '2023', result: '#5' }
+  - { event: MetaTrust CTF, detail: '2023', result: '#6' }
+  - { event: Remedy CTF, detail: 'Hexens · 2025', result: '#7' }
+  - { event: Ethernaut CTF, detail: 'OpenZeppelin · 2024', result: '#9' }
+  - { event: Paradigm CTF, detail: '2023', result: '#11' }
+challenges:
+  - Flashbots MEV-Share CTF (2023) and onlyPwner — all challenges solved.
+  - Magic of Solidity by jinu on DreamHack — one of two solves.

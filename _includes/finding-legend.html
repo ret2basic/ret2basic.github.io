@@ -1,0 +1,10 @@
+<dl class="severity-legend">
+  {% for level in severity_levels %}
+    {% assign level_count = 0 %}
+    {% for record in site.data.audits %}{% assign level_count = level_count | plus: record[level] %}{% endfor %}
+    <div>
+      <dt>{{ level | capitalize }}</dt>
+      <dd>{{ level_count }}</dd>
+    </div>
+  {% endfor %}
+</dl>

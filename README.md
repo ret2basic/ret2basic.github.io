@@ -14,12 +14,13 @@ This site serves as a portfolio for ret2basic.eth, featuring:
 ### Platforms
 - **EVM**: Ethereum, Arbitrum, Optimism, Base
 - **Move**: Aptos, Sui  
-- **Other**: TON (FunC), ZK Circuits (Circom)
+- **Other**: Solana, CosmWasm, Rust infrastructure, TON (FunC), Canton (Daml), ZK circuits (Circom)
 
 ### Statistics
-- **Total Audits**: 23 protocols audited
-- **Findings**: 13 Critical, 59+ High, 70+ Medium severity vulnerabilities
+- The [audit archive](https://ret2basic.me/audits.html) lists engagement totals, findings by severity and available public reports.
 - **Protocol Types**: AMM/DEX, Liquid Staking, Yield Trading, Privacy Protocols, ZK Rollups, NFT Platforms, Perpetual Futures, RWA, Leverage Trading
+
+Both pages calculate audit totals from `_data/audits.yml`. Each engagement has its own entry. The `component` field distinguishes work for a returning client. Confirmed bounty reports are counted separately in `_data/immunefi.yml`.
 
 ### Notable Audits
 

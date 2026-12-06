@@ -1,86 +1,43 @@
-<!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en-us">
+<!doctype html>
+<html lang="en">
 <head>
-   <meta http-equiv="content-type" content="text/html; charset=utf-8" />
-   <meta name="viewport" content="width=device-width, initial-scale=1" />
-   <title>{{ page.title }}</title>
-   <meta name="author" content="ret2basic.eth" />
-   <meta name="description" content="{{ page.description | default: site.description }}" />
-   <meta name="readability-verification" content="QCzSs992GxmRYRKVpPeZ6LE2tS8aYKxsSSQKV8YM"/>
-
-   <!-- syntax highlighting CSS -->
-   <link rel="stylesheet" href="/css/syntax.css" type="text/css" />
-
-   <!-- Homepage CSS -->
-   <link rel="stylesheet" href="/css/screen.css" type="text/css" media="screen, projection" />
-
-   <!-- Typekit -->
-   <script type="text/javascript" src="http://use.typekit.com/jpd0pfm.js"></script>
-   <script type="text/javascript">try{Typekit.load();}catch(e){}</script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f3ea">
+  <meta name="author" content="ret2basic.eth">
+  <meta name="description" content="{{ page.description | default: site.description | escape }}">
+  <meta name="readability-verification" content="QCzSs992GxmRYRKVpPeZ6LE2tS8aYKxsSSQKV8YM">
+  <title>{{ page.title | escape }}</title>
+  <link rel="icon" type="image/png" href="{{ '/assets/favicon.png' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/css/screen.css' | relative_url }}">
+  {% if page.layout == 'post' %}<link rel="stylesheet" href="{{ '/css/syntax.css' | relative_url }}">{% endif %}
 </head>
 <body>
-
-<!-- ClickTale Top part -->
-<script type="text/javascript">
-var WRInitTime=(new Date()).getTime();
-</script>
-<!-- ClickTale end of Top part -->
-
-<div class="site">
-  <div class="title">
-    <a href="/">ret2basic.eth</a>
-    <a class="extra" href="/">Home</a>
-    <a class="extra" href="/audits.html">Portfolio</a>
-    {% comment %} Hidden until the Pwn Adventure 3 series is finished:
-    <a class="extra" href="/pwn-adventure-3/">Pwn Adventure 3</a>
-    {% endcomment %}
-    <a class="extra" href="https://taichiaudit.com">Taichi Audit</a>
-    <a class="extra" href="https://ret2basic.gitbook.io/ctfwriteup">CTF Writeup</a>
-  </div>
-
-  {{ content }}
-
-  <div class="footer">
-    <div class="contact">
-      <p>
-        ret2basic.eth
-        <br />
-        Web3 Security Researcher
-        <br />
-        <a href="mailto:ret2basiceth@gmail.com">ret2basiceth@gmail.com</a>
-      </p>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="binding">
+    <div class="sheet binding-inner">
+      <a class="signature" href="{{ '/' | relative_url }}" aria-label="ret2basic.eth home">
+        <span class="signature-mark" aria-hidden="true">r<span>2</span></span>
+        <span>{% if page.nav == 'overview' %}Security research{% else %}ret2basic.eth{% endif %}</span>
+      </a>
+      <nav aria-label="Main navigation">
+        <a href="{{ '/audits.html' | relative_url }}"{% if page.nav == 'audits' %} aria-current="page"{% endif %}>Audit archive</a>
+        <a href="mailto:ret2basiceth@gmail.com">Contact <span aria-hidden="true">↗</span></a>
+      </nav>
     </div>
-    <div class="contact">
-      <p>
-        <a href="https://x.com/ret2basic">Twitter</a><br />
-        <a href="https://github.com/ret2basic">GitHub</a><br />
-        <a href="https://taichiaudit.com">Taichi Audit</a>
-      </p>
-    </div>
-  </div>
-</div>
-
-<!-- ClickTale Bottom part -->
-<div id="ClickTaleDiv" style="display: none;"></div>
-<script type="text/javascript">
-if(document.location.protocol!='https:')
-  document.write(unescape("%3Cscript%20src='http://s.clicktale.net/WRb.js'%20type='text/javascript'%3E%3C/script%3E"));
-</script>
-<script type="text/javascript">
-if(typeof ClickTale=='function') ClickTale(206,0.3,"www03");
-</script>
-<!-- ClickTale end of Bottom part -->
-
-<!-- Google Analytics -->
-<script type="text/javascript">
-var gaJsHost = (("https:" == document.location.protocol) ? "https://ssl." : "http://www.");
-document.write(unescape("%3Cscript src='" + gaJsHost + "google-analytics.com/ga.js' type='text/javascript'%3E%3C/script%3E"));
-</script>
-<script type="text/javascript">
-var pageTracker = _gat._getTracker("UA-6016902-1");
-pageTracker._trackPageview();
-</script>
-<!-- Google Analytics end -->
-
+  </header>
+  <main id="main-content">
+    {% if page.nav %}{{ content }}{% else %}<div class="sheet article-content">{{ content }}</div>{% endif %}
+  </main>
+  <footer class="sheet colophon">
+    <a href="{{ '/' | relative_url }}" class="footer-name">ret<span>2</span>basic.eth</a>
+    <nav aria-label="Contact and external sites">
+      <a href="mailto:ret2basiceth@gmail.com">Email</a>
+      <a href="https://x.com/ret2basic">X / Twitter</a>
+      <a href="https://github.com/ret2basic">GitHub</a>
+      <a href="https://taichiaudit.com/">Taichi Audit</a>
+    </nav>
+  </footer>
+  {% if jekyll.environment == 'production' %}{% include analytics.html %}{% endif %}
 </body>
 </html>

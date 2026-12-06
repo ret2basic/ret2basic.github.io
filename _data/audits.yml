@@ -1,0 +1,674 @@
+- project: Axis
+  component: USDx and sUSDx bridge
+  public_id: evm-axis-ccip-bridge
+  firm: Plainshift
+  year: 2026
+  platform: EVM
+  type: Chainlink CCIP bridge and cross-chain staking
+  high: 2
+  medium: 1
+  low: 3
+  featured: 4
+
+- project: Axis
+  component: Stablecoin protocol
+  firm: Plainshift
+  year: 2026
+  platform: EVM
+  type: Ethena fork
+  medium: 1
+  featured: 3
+
+- project: Synthesys
+  firm: FailSafe
+  year: 2026
+  platform: EVM
+  type: RWA Token
+  medium: 3
+
+- project: AZVerse Asset Vault
+  firm: FailSafe
+  year: 2026
+  platform: EVM
+  type: Vault
+  high: 1
+  medium: 1
+
+- project: ThetaFunction RFQ Contracts
+  firm: Fuzzland
+  year: 2026
+  platform: EVM
+  type: Uniswap V3 integration
+  critical: 2
+  high: 1
+  medium: 1
+
+- project: Tenbin 2nd Audit
+  firm: Fuzzland
+  year: 2026
+  platform: EVM
+  type: Asset-issuance protocol
+  medium: 4
+
+- project: Isle V2
+  firm: Taichi Audit
+  year: 2026
+  platform: EVM
+  type: Credit card style lending
+  high: 3
+  medium: 11
+
+- project: SecretHippoProject
+  firm: yAudit
+  year: 2026
+  platform: EVM
+  type: Liquid Staking Token, Resupply Integration
+  high: 3
+  medium: 4
+
+- project: ThetaFunction RFQ Contracts V2
+  firm: Fuzzland
+  year: 2026
+  platform: EVM
+  type: Uniswap V3 Integration
+  medium: 3
+
+- project: Dolomite
+  firm: Fuzzland
+  year: 2026
+  platform: EVM
+  type: dydx solo fork
+  critical: 2
+  high: 2
+  medium: 8
+
+- project: Paxos PR 324
+  firm: yAudit
+  year: 2026
+  platform: EVM
+  type: PAXG/XAU vault and strategies
+  high: 1
+  medium: 1
+
+- project: Bucket Launchpad
+  firm: SBSecurity
+  year: 2026
+  platform: EVM
+  type: Uniswap v4 integration
+  critical: 1
+  high: 5
+  medium: 5
+
+- project: Pons Liquidity
+  component: V2 liquidity contracts
+  public_id: evm-pons-liquidity-v2
+  firm: SBSecurity
+  year: 2026
+  platform: EVM
+  type: Uniswap v4 integration
+  findings_status: Submitted
+  medium: 17
+  low: 10
+  informational: 7
+
+- project: Pons Liquidity
+  component: Token launch factory and liquidity locker
+  firm: SBSecurity
+  year: 2026
+  platform: EVM
+  type: Token launch contracts
+
+- project: Blend contracts (IndexFi)
+  firm: SBSecurity
+  year: 2026
+  platform: EVM
+  type: Uniswap v4 integration
+  high: 1
+  medium: 11
+
+- project: Steer Phantom Liquidity Hook
+  firm: Cyfrin
+  year: 2026
+  platform: EVM
+  type: Uniswap v4 integration
+  medium: 5
+
+- project: Bridge
+  component: EVM spender contract
+  firm: Zenith
+  year: 2026
+  platform: EVM
+  type: EVM Spender Contract
+  high: 2
+  medium: 3
+  featured: 5
+
+- project: Thrackle
+  firm: Zenith
+  year: 2026
+  platform: EVM
+  type: Perpetual Pricing
+  medium: 2
+
+- project: Cabal Delta-Neutral Vault
+  firm: SBSecurity
+  year: 2026
+  platform: Move
+  type: Initia Cosmos IBC
+  medium: 8
+
+- project: Cabal Strat Vault LST Wrapper
+  firm: SBSecurity
+  year: 2026
+  platform: Move
+  type: Liquid Staking Token
+
+- project: Echelon
+  component: Isolated vault
+  public_id: move-echelon-isolated-vault
+  firm: Plainshift
+  year: 2026
+  platform: Move
+  type: MetaMorpho fork
+  medium: 1
+  featured: 2
+
+- project: Bridge
+  component: Aptos stablecoin
+  public_id: move-bridge-on-aptos
+  firm: Zenith
+  year: 2026
+  platform: Move
+  type: Stablecoin
+  high: 3
+  medium: 15
+  featured: 6
+
+- project: Bridge
+  component: Sui stablecoin
+  public_id: move-bridge-on-sui
+  firm: Zenith
+  year: 2026
+  platform: Move
+  type: Stablecoin
+  high: 1
+  medium: 4
+  featured: 7
+
+- project: Rujira ghost credit + ghost vault
+  firm: Code4rena
+  year: 2026
+  platform: CosmWasm
+  type: Lending
+  high: 3
+  medium: 1
+
+- project: Redacted
+  firm: FailSafe
+  year: 2026
+  platform: CosmWasm
+  type: Privacy (ZK)
+  high: 1
+
+- project: Rujira Fin
+  firm: FailSafe
+  year: 2026
+  platform: CosmWasm
+  type: Order Book + AMM
+  critical: 2
+  high: 1
+  medium: 5
+
+- project: Rujira bRune
+  firm: FailSafe
+  year: 2026
+  platform: CosmWasm
+  type: Liquid Staking Token
+  high: 2
+  medium: 14
+
+- project: Rujira Ghost Mint
+  firm: FailSafe
+  year: 2026
+  platform: CosmWasm
+  type: Perp
+  high: 1
+
+- project: Dabba
+  firm: Zenith
+  year: 2026
+  platform: Solana
+  type: NFT
+  high: 3
+  medium: 8
+
+- project: 0x Sol Settler
+  firm: Zenith
+  year: 2026
+  platform: Solana
+  type: DEX Aggregation Settlement
+  medium: 10
+
+- project: Bridge
+  component: Solana spender program
+  public_id: solana-bridge-spender-program-solana
+  firm: Zenith
+  year: 2026
+  platform: Solana
+  type: delegated token spending
+  medium: 4
+  featured: 8
+
+- project: FactMachine
+  firm: Zenith
+  year: 2026
+  platform: Solana
+  type: LMSR Prediction Market
+  high: 2
+  medium: 8
+
+- project: Bridge
+  component: Solana program migration
+  firm: Zenith
+  year: 2026
+  platform: Solana
+  type: Solana Program Migration
+  medium: 1
+  featured: 9
+
+- project: MegaEVM
+  firm: Plainshift
+  year: 2026
+  platform: Rust
+  type: revm fork
+  high: 2
+  medium: 6
+
+- project: USD1 on Canton
+  year: 2026
+  platform: Daml
+  type: stablecoin
+  high: 1
+  medium: 2
+
+- project: Aegis jUSD
+  firm: FailSafe
+  year: 2025
+  platform: EVM
+  type: LayerZero Integration
+  critical: 2
+  high: 1
+  medium: 4
+  url: https://getfailsafe.com/aegis-jusd-smart-contract-audit
+  link_type: report
+
+- project: dFusion
+  firm: FailSafe
+  year: 2025
+  platform: EVM
+  type: Attestation Protocol
+  medium: 3
+
+- project: Centrifuge V3 deployment scripts review
+  firm: yAudit
+  year: 2025
+  platform: EVM
+  type: Deployment Scripts Review
+  medium: 1
+
+- project: Yield Basis DAO
+  firm: yAudit Fellowship Block 7
+  year: 2025
+  platform: EVM
+  type: DeFi Governance
+  critical: 1
+  high: 1
+  medium: 4
+  url: https://reports.electisec.com/2025-07-YieldBasis-Update
+  link_type: report
+
+- project: Centrifuge V3
+  firm: yAudit Fellowship Block 7
+  year: 2025
+  platform: EVM
+  type: Real World Assets (RWA)
+  high: 1
+  medium: 1
+  url: https://reports.electisec.com/2025-07-centrifuge
+  link_type: report
+
+- project: Fira
+  firm: yAudit
+  year: 2025
+  platform: EVM
+  type: Morpho fork
+  medium: 1
+
+- project: btcvc EVM
+  firm: Fuzzland
+  year: 2025
+  platform: EVM
+  type: BTC Bridge
+  critical: 4
+
+- project: GTE Perps and Launchpad
+  firm: Code4rena
+  year: 2025
+  platform: EVM
+  type: Perps + Launchpad
+  high: 1
+  medium: 4
+
+- project: Tenbin
+  firm: Fuzzland
+  year: 2025
+  platform: EVM
+  type: Asset-issuance protocol
+  critical: 1
+  high: 4
+  medium: 4
+
+- project: SuiDEX
+  firm: HackenProof
+  year: 2025
+  platform: Move
+  type: Uniswap V2 fork + Farm
+  rank: 5
+  critical: 4
+  high: 3
+  url: https://hackenproof.com/audit-programs/suidex-audit-contest
+  link_type: contest
+
+- project: SuiDEX DualDefense
+  firm: HackenProof
+  year: 2025
+  platform: Move
+  type: Uniswap V2 fork + Farm
+  rank: 1
+  critical: 4
+
+- project: Cabal Liquid Staking Token
+  firm: Code4rena
+  year: 2025
+  platform: Move
+  type: Liquid Staking
+  rank: 3
+  high: 1
+  url: https://code4rena.com/audits/2025-04-cabal-liquid-staking-token
+  link_type: contest
+
+- project: btcvc Sui
+  firm: Fuzzland
+  year: 2025
+  platform: Move
+  type: BTC Bridge
+  critical: 1
+
+- project: sbtcvc
+  firm: Fuzzland
+  year: 2025
+  platform: Move
+  type: Staking
+  high: 1
+  medium: 2
+
+- project: Fiamma
+  firm: Movebit
+  year: 2025
+  platform: Move
+  type: BTC Bridge
+  high: 3
+  medium: 5
+
+- project: Pebble
+  firm: Movebit
+  year: 2025
+  platform: Move
+  type: Compound-like Lending Protocol
+  high: 4
+  medium: 1
+
+- project: CyberPerp
+  firm: Movebit
+  year: 2025
+  platform: Move
+  type: Perpetual
+  critical: 1
+  high: 3
+  medium: 8
+
+- project: Echelon
+  component: Yield trading
+  firm: Plainshift
+  year: 2025
+  platform: Move
+  type: Pendle fork
+  critical: 2
+  high: 4
+  medium: 3
+  featured: 1
+
+- project: Solayer
+  firm: Cantina
+  year: 2025
+  platform: Solana
+  type: Bridge/L2
+  high: 1
+  medium: 1
+
+- project: vbSOL
+  firm: yAudit
+  year: 2025
+  platform: Solana
+  type: Kamino vault integration
+  high: 1
+
+- project: Fiva
+  firm: Movebit
+  year: 2025
+  platform: FunC
+  type: Pendle-like Yield Trading
+  detail_label: Blockchain
+  detail: TON (FunC)
+  medium: 2
+  url: https://tonbit.xyz/reports/20250402-FIVA-Final-Audit-Report.pdf
+  link_type: report
+
+- project: EthosX SWITCH
+  firm: Secure3
+  year: 2024
+  platform: EVM
+  type: Option
+  high: 1
+  medium: 2
+
+- project: Lynex Apebond Voting Escrow
+  firm: Secure3
+  year: 2024
+  platform: EVM
+  type: Voting Escrow
+  medium: 1
+
+- project: Mantle RewardStation
+  firm: Secure3
+  year: 2024
+  platform: EVM
+  type: Reward Distribution
+  medium: 2
+  url: https://github.com/ret2basic/ret2basic.github.io/blob/main/assets/RewardStation.pdf
+  link_type: report
+
+- project: Lazyotter
+  firm: Taichi Audit
+  year: 2024
+  platform: EVM
+  type: ERC4626 Vault
+  high: 1
+  medium: 10
+  url: https://hackmd.io/Cnca7g23RdiUJCdZKh06lw
+  link_type: report
+
+- project: Lambo
+  firm: Taichi Audit
+  year: 2024
+  platform: EVM
+  type: Virtual Liquidity Protocol · DeFi
+  high: 1
+  medium: 4
+
+- project: Taiko
+  firm: Sigma Prime
+  year: 2024
+  platform: EVM
+  type: Ethereum-equivalent ZK Rollup
+  detail_label: Focus
+  detail: Bridge and SGX Proofs
+  critical: 3
+  high: 5
+  medium: 7
+  url: https://github.com/sigp/public-audits/blob/master/reports/taiko/review.pdf
+  link_type: report
+
+- project: reNFT
+  firm: Code4rena
+  year: 2024
+  platform: EVM
+  type: NFT Rental Protocol
+  detail_label: Integration
+  detail: Seaport
+  high: 3
+  medium: 1
+  url: https://code4rena.com/audits/2024-01-renft
+  link_type: audit
+
+- project: Royco
+  firm: Cantina
+  year: 2024
+  platform: EVM
+  type: ERC4626 Vaults
+  high: 2
+  medium: 3
+  url: https://cantina.xyz/competitions/fadb5a8f-e39c-4a6b-89f6-a03858bb8602
+  link_type: contest
+
+- project: Turbos
+  firm: Movebit
+  year: 2024
+  platform: Move
+  type: Uniswap V3-like AMM
+  high: 7
+  url: https://hackmd.io/rdpl3cx8R4OLym7eCYwuKg
+  link_type: report
+
+- project: YuzuDEX
+  firm: Movebit
+  year: 2024
+  platform: Move
+  type: Uniswap V3-like AMM
+  high: 3
+  medium: 1
+
+- project: Kai Leverage
+  firm: Movebit
+  year: 2024
+  platform: Move
+  type: Leverage Trading Protocol
+  high: 3
+  medium: 1
+  url: https://movebit.xyz/reports/20240813-Kai-Leverage-Final-Audit-Report.pdf
+  link_type: report
+
+- project: Hinkal
+  firm: zksecurity
+  year: 2024
+  platform: ZK
+  type: Privacy Protocol (Tornado Cash-like)
+  detail_label: Tech Stack
+  detail: Solidity + Circom
+  medium: 2
+  url: https://reports.zksecurity.xyz/reports/hinkal-audit/
+  link_type: report
+
+- project: Reth
+  firm: Sigma Prime
+  year: 2024
+  platform: Rust
+  type: Rust Ethereum Implementation
+  detail_label: Focus
+  detail: ECIES lib, revm, consensus bugs
+  critical: 4
+  high: 6
+  medium: 8
+  url: https://github.com/sigp/public-audits/blob/master/reports/reth/review.pdf
+  link_type: report
+
+- project: Venus Prime
+  firm: Code4rena
+  year: 2023
+  platform: EVM
+  type: Lending
+  high: 1
+  url: https://code4rena.com/audits/2023-09-venus-prime
+  link_type: audit
+
+- project: Perennial
+  firm: Sherlock
+  year: 2023
+  platform: EVM
+  type: Perpetual
+  medium: 1
+
+- project: Nextgen
+  firm: Code4rena
+  year: 2023
+  platform: EVM
+  type: NFT
+  high: 4
+  medium: 4
+
+- project: Wildcat
+  firm: Code4rena
+  year: 2023
+  platform: EVM
+  type: DeFi
+  high: 3
+
+- project: PariFi
+  firm: Guardian Audit
+  year: 2023
+  platform: EVM
+  type: DeFi Derivatives
+  critical: 1
+  high: 3
+  medium: 13
+
+- project: '---redacted---'
+  public_id: private-audit-a
+  year: 2026
+  platform: EVM
+  type: NFT marketplace
+  high: 10
+  medium: 8
+  low: 7
+  informational: 10
+
+- project: '---redacted---'
+  public_id: private-audit-b
+  year: 2026
+  platform: EVM
+  type: Digital collectibles
+  high: 1
+  medium: 3
+  low: 1
+
+- project: '---redacted---'
+  public_id: private-audit-c
+  year: 2026
+  platform: ZK
+  type: Zero-knowledge proof system
+  findings_status: Submitted
+  critical: 2
+  high: 16
+  medium: 32
+  low: 4
+  informational: 1

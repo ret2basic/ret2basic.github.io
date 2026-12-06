@@ -1,0 +1,15 @@
+<div id="ClickTaleDiv" hidden></div>
+<script>
+  if (location.protocol === 'http:') {
+    window.WRInitTime = Date.now();
+    var clickTaleScript = document.createElement('script');
+    clickTaleScript.src = 'http://s.clicktale.net/WRb.js';
+    clickTaleScript.onload = function () {
+      if (typeof window.ClickTale === 'function') window.ClickTale(206, 0.3, 'www03');
+    };
+    document.head.appendChild(clickTaleScript);
+  }
+  window._gaq = window._gaq || [];
+  window._gaq.push(['_setAccount', 'UA-6016902-1'], ['_trackPageview']);
+</script>
+<script async src="https://ssl.google-analytics.com/ga.js"></script>

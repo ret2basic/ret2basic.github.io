@@ -1,120 +1,153 @@
 ---
 layout: default
-title: ret2basic.eth - Web3 Security Researcher
+nav: overview
+title: ret2basic.eth — Security research
+description: The security research record of ret2basic.eth, including confirmed Immunefi reports, audit engagements and competition results.
 ---
+{% include record-totals.html %}
+{% assign bounty_count = 0 %}
+{% assign largest_report_group = 1 %}
+{% for level in site.data.immunefi.reports %}
+  {% assign bounty_count = bounty_count | plus: level[1] %}
+  {% assign largest_report_group = largest_report_group | at_least: level[1] %}
+{% endfor %}
+<div class="sheet">
+  <header class="letterhead">
+    <h1>ret<span class="return-two">2</span>basic<span class="suffix">.eth</span></h1>
+    <p>Independent Web3 auditor since 2023.<br>
+      Founder of <a href="https://taichiaudit.com/">Taichi Audit</a>.<br>
+      Security researcher at <a href="https://www.zenith.security/">Zenith</a>, <a href="https://plainshift.io/">Plainshift</a> and <a href="https://yaudit.dev/">yAudit</a>.</p>
+  </header>
 
-<div id="home">
-  <section class="hero">
-    <h1>ret2basic.eth</h1>
-    <ul class="tagline">
-      <li><a href="https://taichiaudit.com/" target="_blank">Taichi audit</a> Founder</li>
-      <li>SR at <a href="https://www.zenith.security/" target="_blank">Zenith</a>, <a href="https://plainshift.io/" target="_blank">Plainshift</a>, <a href="https://yaudit.dev/" target="_blank">yAudit</a></li>
-      <li>Whitehat on <a href="https://immunefi.com/profile/ret2basic/" target="_blank">Immunefi</a> - 22 confirmed bug reports</li>
-      <li>Core Member at <a href="https://defihacklabs.io/" target="_blank">DeFiHackLabs</a></li>
-      <li><a href="https://x.com/ret2basic" target="_blank">https://x.com/ret2basic</a></li>
-    </ul>
-  </section>
-
-  <section class="bounty">
-    <h2>Immunefi Portfolio</h2>
-
-    <div class="bounty-card">
-      <p class="bounty-total"><strong>22</strong> confirmed bug reports</p>
-      <p class="bounty-since">Started late July 2026</p>
-      <ul class="kpi-row" aria-label="Confirmed Immunefi bug reports by severity">
-        <li class="kpi-critical"><span class="kpi-label">Critical</span><span class="kpi-value">1</span></li>
-        <li class="kpi-high"><span class="kpi-label">High</span><span class="kpi-value">6</span></li>
-        <li class="kpi-medium"><span class="kpi-label">Medium</span><span class="kpi-value">7</span></li>
-        <li class="kpi-low"><span class="kpi-label">Low</span><span class="kpi-value">8</span></li>
-      </ul>
-      <p class="bounty-profiles"><strong>Profile:</strong> <a href="https://immunefi.com/profile/ret2basic/" target="_blank">https://immunefi.com/profile/ret2basic/</a></p>
+  <section id="immunefi" class="register-section bounty-section" aria-labelledby="immunefi-title">
+    <div class="section-rail">
+      <h2 id="immunefi-title">Immunefi</h2>
+      <p>Bug bounty research<br class="wide-only"> since {{ site.data.immunefi.since }}.</p>
+      <a class="evidence-link" href="{{ site.data.immunefi.profile }}">Public profile <span aria-hidden="true">↗</span></a>
+    </div>
+    <div class="punch-card" style="--punch-columns: {{ largest_report_group }}">
+      <div class="punch-total">
+        <span class="card-label">Confirmed reports</span>
+        <strong class="bounty-number" style="--digits: {{ bounty_count | append: '' | size }}">{{ bounty_count }}</strong>
+      </div>
+      <div class="punch-record">
+        <dl class="punch-rows">
+          {% for level in site.data.immunefi.reports %}
+            <div class="punch-row">
+              <dt>{{ level[0] }}</dt>
+              <dd>
+                <span class="punch-track" aria-hidden="true">{% for mark in (1..level[1]) %}<i></i>{% endfor %}</span>
+                <span class="row-count">{{ level[1] }}</span>
+              </dd>
+            </div>
+          {% endfor %}
+        </dl>
+        <p class="card-key"><span>One punch per report</span><span>Researcher’s tally</span></p>
+      </div>
     </div>
   </section>
 
-  <section class="work-experience">
-    <h2>Work Experience</h2>
-    
-    <div class="job">
-      <h3>Independent Security Researcher</h3>
-      <span class="duration">Jan 2023 – Present</span>
-      <h4>Audits</h4>
-
-      <ul class="kpi-row" aria-label="Audits by platform">
-        <li><span class="kpi-label">EVM</span><span class="kpi-value">38</span></li>
-        <li><span class="kpi-label">Move</span><span class="kpi-value">17</span></li>
-        <li><span class="kpi-label">Solana</span><span class="kpi-value">7</span></li>
-        <li><span class="kpi-label">CosmWasm</span><span class="kpi-value">5</span></li>
-      </ul>
-      <p class="kpi-note">Also 1 Rust, 1 FunC (TON) and 1 Daml (Canton) audit &mdash; 70 audits in total</p>
-
-      <h4>Findings</h4>
-
-      <ul class="kpi-row" aria-label="Findings by severity">
-        <li class="kpi-critical"><span class="kpi-label">Critical</span><span class="kpi-value">28</span></li>
-        <li class="kpi-high"><span class="kpi-label">High</span><span class="kpi-value">108</span></li>
-        <li class="kpi-medium"><span class="kpi-label">Medium</span><span class="kpi-value">254</span></li>
-      </ul>
-
-      <p class="job-more">Check portfolio for details: <a href="/audits.html">https://ret2basic.me/audits.html</a></p>
+  <section id="selected-audits" class="register-section selected-section" aria-labelledby="selected-title">
+    <div class="section-rail">
+      <h2 id="selected-title">Selected audits</h2>
+      <p>{{ audit_count }} career engagements.</p>
+      <a class="evidence-link" href="{{ '/audits.html' | relative_url }}">Full audit archive <span aria-hidden="true">→</span></a>
     </div>
+    {% assign selected_projects = site.data.audits | where_exp: 'audit', 'audit.featured' | sort: 'featured' | group_by: 'project' %}
+    <ol class="selected-list">
+      {% for client in selected_projects %}
+        <li class="selected-group">
+          <div class="selected-heading">
+            <h3>{{ client.name | escape }}</h3>
+            {% if client.name == 'Bridge' %}
+              {% assign bridge_audits = site.data.audits | where: 'project', 'Bridge' %}
+              {% assign bridge_findings = 0 %}
+              {% for audit in bridge_audits %}
+                {% for level in severity_levels %}{% assign bridge_findings = bridge_findings | plus: audit[level] %}{% endfor %}
+              {% endfor %}
+              <p>{{ bridge_audits.size }} audits · {{ bridge_findings }} findings</p>
+            {% endif %}
+          </div>
+          <ul class="selected-engagements">
+            {% for audit in client.items %}
+              {% assign row_id = audit.platform | append: '-' | append: audit.project | slugify %}
+              {% assign row_id = audit.public_id | default: row_id %}
+              {% assign record_url = '/audits.html' | relative_url | append: '#' | append: row_id %}
+              <li>
+                <a href="{{ audit.url | default: record_url | escape }}" class="component-link">
+                  <span class="sr-only">{{ audit.project | escape }} · </span>{{ audit.component | default: audit.type | escape }}&nbsp;<span aria-hidden="true">{% if audit.url %}↗{% else %}→{% endif %}</span>
+                </a>
+                <p class="selected-source">{{ audit.firm | escape }} · {{ audit.year }}</p>
+                <p class="selected-findings">
+                  <span class="sr-only">Findings</span>
+                  {% for level in severity_levels %}{% if audit[level] %}<span>{{ audit[level] }} {{ level }}</span>{% endif %}{% endfor %}
+                </p>
+              </li>
+            {% endfor %}
+          </ul>
+        </li>
+      {% endfor %}
+    </ol>
+  </section>
 
-    <div class="job">
-      <h3>Security Engineer Intern</h3>
-      <h4>zksecurity</h4>
-      <span class="duration">Aug 2024 - Nov 2024</span>
-      <ul>
-        <li>Participated in <strong>Hinkal</strong> audit (Privacy protocol similar to Tornado Cash - Solidity + Circom)</li>
-        <li>Built <a href="https://github.com/zksecurity/zkbugs" target="_blank">zkbugs</a> - Wrote PoCs for ~30 historical Circom bugs from audit reports</li>
-      </ul>
+  <section id="findings" class="register-section totals-section" aria-labelledby="findings-title">
+    <div class="section-rail">
+      <h2 id="findings-title">Audit findings</h2>
+      <p>{{ finding_count }} recorded across the archive.</p>
     </div>
+    {% include finding-legend.html %}
+  </section>
 
-    <div class="job">
-      <h3>Security Engineering Intern</h3>
-      <h4>Sigma Prime</h4>
-      <span class="duration">Jan 2024 - Apr 2024</span>
-      <ul>
-        <li>Participated in <strong>Taiko</strong> and <strong>Reth</strong> audits, helped with <strong>EigenLayer</strong> audit</li>
-        <li><strong>Taiko</strong>: Ethereum-equivalent ZK rollup protocol. Focused on bridge and SGX proofs, wrote PoCs for all findings</li>
-        <li><strong>Reth</strong>: Rust implementation of Ethereum. Focused on ECIES lib, revm, and consensus bugs. Found two notable networking layer findings</li>
-        <li>Helped escalate an ECC attack finding from high to critical in EigenDA audit</li>
-      </ul>
+  <section id="rankings" class="register-section" aria-labelledby="results-title">
+    <div class="section-rail">
+      <h2 id="results-title">Competition results</h2>
+    </div>
+    <div class="results-columns">
+      <div>
+        <h3>Audit contests</h3>
+        <ul class="placing-list">
+          {% assign ranked_audits = site.data.audits | where_exp: 'audit', 'audit.rank' | sort: 'rank' %}
+          {% for audit in ranked_audits %}
+            <li><span>{{ audit.project }}<small>{{ audit.firm }} · {{ audit.year }}</small></span><b>#{{ audit.rank }}</b></li>
+          {% endfor %}
+        </ul>
+      </div>
+      <div>
+        <h3>Web3 CTFs</h3>
+        <ul class="placing-list">
+          {% for entry in site.data.rankings.ctfs limit:3 %}{% include ctf-result.html entry=entry %}{% endfor %}
+        </ul>
+        <details class="more-results">
+          <summary>More CTF results</summary>
+          <ul class="placing-list">
+            {% for entry in site.data.rankings.ctfs offset:3 %}{% include ctf-result.html entry=entry %}{% endfor %}
+          </ul>
+          <ul class="challenge-list">{% for challenge in site.data.rankings.challenges %}<li>{{ challenge }}</li>{% endfor %}</ul>
+        </details>
+      </div>
+      <div>
+        <h3>Secureum RACEs</h3>
+        <ul class="placing-list">
+          {% for entry in site.data.rankings.secureum %}
+            <li><span>RACE #{{ entry.race }}</span><b>#{{ entry.rank }}</b></li>
+          {% endfor %}
+        </ul>
+        <p class="footnote">Invited to Secureum workshops for outstanding performance.</p>
+      </div>
     </div>
   </section>
 
-  <section class="achievements">
-    <h2>Achievements</h2>
-    
-    <div class="achievement-category">
-      <h3>Web3 CTF Rankings</h3>
+  <section id="research-background" class="register-section" aria-labelledby="background-title">
+    <div class="section-rail"><h2 id="background-title">Research background</h2></div>
+    <div class="background">
+      <h3>Experience</h3>
       <ul>
-        <li>onlyPwner - All challenges solved</li>
-        <li>Magic of Solidity (by jinu) solved on DreamHack (2 solves only)</li>
-        <li>Remedy (Hexens) CTF 2025 - 7th place</li>
-        <li>Blaz (Fuzzland) CTF 2024 - 4th place, 2023 - 4th place</li>
-        <li>Ethernaut (OpenZeppelin) CTF 2024 - 9th place</li>
-        <li>Paradigm CTF 2023 - 11th place</li>
-        <li>Numen CTF 2023 - 4th place</li>
-        <li>MetaTrust CTF 2023 - 6th place</li>
-        <li>QuillCTF Dubai 2023 - 5th place</li>
-        <li>QuillCTF MetaToken contest - 3rd place</li>
-        <li>Flashbots MEV-Share CTF 2023 - All challenges solved</li>
+        <li><strong>Independent security researcher</strong> · January 2023–present. Founder of <a href="https://taichiaudit.com/">Taichi Audit</a> and core member of <a href="https://defihacklabs.io/">DeFiHackLabs</a>. Researcher with <a href="https://www.zenith.security/">Zenith</a>, <a href="https://plainshift.io/">Plainshift</a> and <a href="https://yaudit.dev/">yAudit</a>.</li>
+        <li><strong>zksecurity</strong> · Security engineering intern, August–November 2024. Reviewed Solidity and Circom for Hinkal and reproduced around 30 historical Circom bugs for <a href="https://github.com/zksecurity/zkbugs">zkbugs</a>.</li>
+        <li><strong>Sigma Prime</strong> · Security engineering intern, January–April 2024. Reviewed Taiko’s bridge and SGX proofs. Worked on ECIES, revm and consensus in Reth, including two networking findings. Helped escalate an EigenDA finding to critical during the EigenLayer audit.</li>
       </ul>
-    </div>
-
-    <div class="achievement-category">
-      <h3>Secureum RACEs Rankings</h3>
-      <ul>
-        <li>RACE #37 - 1st place</li>
-        <li>RACE #42 - 2nd place</li>
-        <li>RACE #20 - 2nd place</li>
-        <li>RACE #27 - 3rd place</li>
-        <li>Participated in several Secureum workshops for outstanding performance</li>
-      </ul>
-    </div>
-
-    <div class="achievement-category">
-      <h3>Web2 Security Certifications</h3>
-      <ul>
+      <h3>Security certifications</h3>
+      <ul class="certifications">
         <li>Offensive Security Certified Professional (OSCP)</li>
         <li>Certified Red Team Operator (CRTO)</li>
         <li>Certified Red Team Professional (CRTP)</li>
@@ -123,16 +156,13 @@ title: ret2basic.eth - Web3 Security Researcher
         <li>eLearnSecurity Certified eXploit Developer (eCXD)</li>
         <li>eLearnSecurity Enterprise Defense Administrator (eEDA)</li>
       </ul>
-    </div>
-
-    <div class="achievement-category">
-      <h3>Projects</h3>
+      <h3>Projects and writing</h3>
       <ul>
-        <li><a href="https://github.com/zksecurity/zkbugs" target="_blank">zkbugs - Collection of historical Circom bugs with PoCs</a></li>
-        <li><a href="https://github.com/ret2basic/Groth16" target="_blank">Groth16 from scratch in Python</a></li>
-        <li><a href="https://github.com/ret2basic/nand2tetris" target="_blank">nand2tetris - Modern computer simulation</a></li>
-        <li><a href="https://ret2basic.gitbook.io/ctfwriteup" target="_blank">CTF Writeups Site</a></li>
-        <li><a href="https://taichiaudit.com" target="_blank">Taichi Audit Site</a></li>
+        <li><a href="https://github.com/ret2basic/Groth16">Groth16</a> · A Python implementation from scratch</li>
+        <li><a href="https://github.com/ret2basic/nand2tetris">nand2tetris</a> · A modern computer simulation</li>
+        <li><a href="https://ret2basic.gitbook.io/ctfwriteup">CTF writeups</a></li>
+        <li><a href="https://taichiaudit.com/">Taichi Audit</a></li>
+        <li><a href="https://github.com/zksecurity/zkbugs">zkbugs</a> · A collection of historical Circom bugs</li>
       </ul>
     </div>
   </section>
