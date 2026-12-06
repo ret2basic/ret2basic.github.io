@@ -9,7 +9,7 @@
   <meta name="readability-verification" content="QCzSs992GxmRYRKVpPeZ6LE2tS8aYKxsSSQKV8YM">
   <title>{{ page.title | escape }}</title>
   <link rel="icon" type="image/png" href="{{ '/assets/favicon.png' | relative_url }}">
-  <link rel="stylesheet" href="{{ '/css/screen.css' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/css/screen.css' | relative_url }}?v={{ site.time | date: '%s' }}">
   {% if page.layout == 'post' %}<link rel="stylesheet" href="{{ '/css/syntax.css' | relative_url }}">{% endif %}
 </head>
 <body>
