@@ -42,7 +42,6 @@ description: The security research record of ret2basic.eth, including confirmed 
             </div>
           {% endfor %}
         </dl>
-        <p class="card-key"><span>One punch per report</span><span>Researcher’s tally</span></p>
       </div>
     </div>
   </section>
@@ -59,14 +58,12 @@ description: The security research record of ret2basic.eth, including confirmed 
         <li class="selected-group">
           <div class="selected-heading">
             <h3>{{ client.name | escape }}</h3>
-            {% if client.name == 'Bridge' %}
-              {% assign bridge_audits = site.data.audits | where: 'project', 'Bridge' %}
-              {% assign bridge_findings = 0 %}
-              {% for audit in bridge_audits %}
-                {% for level in severity_levels %}{% assign bridge_findings = bridge_findings | plus: audit[level] %}{% endfor %}
-              {% endfor %}
-              <p>{{ bridge_audits.size }} audits · {{ bridge_findings }} findings</p>
-            {% endif %}
+            {% assign client_audits = site.data.audits | where: 'project', client.name %}
+            {% assign client_findings = 0 %}
+            {% for audit in client_audits %}
+              {% for level in severity_levels %}{% assign client_findings = client_findings | plus: audit[level] %}{% endfor %}
+            {% endfor %}
+            <p>{{ client_audits.size }} audit{% if client_audits.size != 1 %}s{% endif %} · {{ client_findings }} finding{% if client_findings != 1 %}s{% endif %}</p>
           </div>
           <ul class="selected-engagements">
             {% for audit in client.items %}

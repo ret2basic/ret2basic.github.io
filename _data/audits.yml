@@ -8,7 +8,7 @@
   high: 2
   medium: 1
   low: 3
-  featured: 4
+  featured: 9
 
 - project: Axis
   component: Stablecoin protocol
@@ -17,7 +17,7 @@
   platform: EVM
   type: Ethena fork
   medium: 1
-  featured: 3
+  featured: 8
 
 - project: Synthesys
   firm: FailSafe
@@ -95,9 +95,14 @@
   year: 2026
   platform: EVM
   type: Uniswap v4 integration
+  findings_status: Team findings
   critical: 1
   high: 5
   medium: 5
+  low: 12
+  informational: 8
+  url: https://github.com/SB-Security/audits/blob/master/reports/Bucket-Launchpad-Security-Review.pdf
+  link_type: report
 
 - project: Pons Liquidity
   component: V2 liquidity contracts
@@ -117,6 +122,10 @@
   year: 2026
   platform: EVM
   type: Token launch contracts
+  findings_status: Team findings
+  low: 3
+  url: https://github.com/SB-Security/audits/blob/46cfade35134f2538d811fe7823bb7ea6a4360b9/README.md?plain=1#L227
+  link_type: summary
 
 - project: Blend contracts (IndexFi)
   firm: SBSecurity
@@ -141,7 +150,7 @@
   type: EVM Spender Contract
   high: 2
   medium: 3
-  featured: 5
+  featured: 1
 
 - project: Thrackle
   firm: Zenith
@@ -155,13 +164,23 @@
   year: 2026
   platform: Move
   type: Initia Cosmos IBC
-  medium: 8
+  findings_status: Team findings
+  medium: 5
+  low: 5
+  informational: 8
+  url: https://github.com/SB-Security/audits/blob/master/reports/Cabal-DeltaNeutral-Security-Review.pdf
+  link_type: report
 
 - project: Cabal Strat Vault LST Wrapper
   firm: SBSecurity
   year: 2026
   platform: Move
   type: Liquid Staking Token
+  findings_status: Team findings
+  low: 1
+  informational: 6
+  url: https://github.com/SB-Security/audits/blob/master/reports/Cabal-Strat-Vault-LST-Wrapper-Security-Review.pdf
+  link_type: report
 
 - project: Echelon
   component: Isolated vault
@@ -171,7 +190,7 @@
   platform: Move
   type: MetaMorpho fork
   medium: 1
-  featured: 2
+  featured: 7
 
 - project: Bridge
   component: Aptos stablecoin
@@ -182,7 +201,7 @@
   type: Stablecoin
   high: 3
   medium: 15
-  featured: 6
+  featured: 2
 
 - project: Bridge
   component: Sui stablecoin
@@ -193,7 +212,7 @@
   type: Stablecoin
   high: 1
   medium: 4
-  featured: 7
+  featured: 3
 
 - project: Rujira ghost credit + ghost vault
   firm: Code4rena
@@ -257,7 +276,7 @@
   platform: Solana
   type: delegated token spending
   medium: 4
-  featured: 8
+  featured: 4
 
 - project: FactMachine
   firm: Zenith
@@ -274,7 +293,7 @@
   platform: Solana
   type: Solana Program Migration
   medium: 1
-  featured: 9
+  featured: 5
 
 - project: MegaEVM
   firm: Plainshift
@@ -446,7 +465,7 @@
   critical: 2
   high: 4
   medium: 3
-  featured: 1
+  featured: 6
 
 - project: Solayer
   firm: Cantina

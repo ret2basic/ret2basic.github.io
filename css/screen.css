@@ -187,9 +187,6 @@ button, select, summary, input[type="checkbox"] { cursor: pointer; }
   border-radius: 1px;
 }
 .row-count { font: 700 .95rem/1 var(--mono); }
-.card-key { display: flex; flex-wrap: wrap; gap: .1rem .8rem; margin-top: .65rem; font: 500 .69rem/1.45 var(--mono); }
-.card-key span { white-space: nowrap; }
-.card-key span:last-child { font-style: italic; }
 .selected-list {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -313,7 +310,6 @@ button, select, summary, input[type="checkbox"] { cursor: pointer; }
   .punch-row dd { gap: .3rem; }
   .punch-track { height: 1.08rem; }
   .row-count { font-size: .8rem; }
-  .card-key { font-size: .66rem; }
   .component-link { font-size: .88rem; }
   .results-columns { grid-template-columns: 1fr; gap: 1.55rem; }
   .placing-list li { padding-block: .45rem; }
@@ -343,7 +339,6 @@ button, select, summary, input[type="checkbox"] { cursor: pointer; }
   .sheet { width: calc(100% - 1.65rem); }
   .punch-row { grid-template-columns: 2.85rem minmax(0, 1fr); }
   .card-label { font-size: .6rem; }
-  .card-key { max-width: 10rem; }
   .severity-legend { row-gap: .7rem; }
   .severity-legend dt { font-size: .65rem; }
 }
