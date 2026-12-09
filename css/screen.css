@@ -196,6 +196,9 @@ button, select, summary, input[type="checkbox"] { cursor: pointer; }
 .selected-group { border-top: 2px solid var(--ink); }
 .selected-group h3 { padding-block: .6rem .65rem; font: 600 clamp(1.6rem, 2.65vw, 2.3rem)/1.1 var(--display); letter-spacing: -.035em; }
 .selected-heading p { margin: -.3rem 0 .65rem; color: var(--rust); font: 650 .8rem/1.4 var(--body); }
+.project-site { display: block; width: fit-content; margin-top: -.3rem; font: 600 .8rem/1.4 var(--body); overflow-wrap: anywhere; }
+.project-site span { color: var(--rust); }
+.selected-heading .project-site + p { margin-top: .15rem; }
 .selected-engagements { list-style: none; }
 .selected-engagements li { padding-block: .72rem .82rem; border-top: 1px solid var(--rule); }
 .component-link { position: relative; display: block; min-height: 1.5rem; font-weight: 650; font-size: .95rem; line-height: 1.35; }

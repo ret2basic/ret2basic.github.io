@@ -1,0 +1,5 @@
+# Official project websites, shown under the project name in "Selected audits" on the homepage.
+# Keys must match the `project` field in audits.yml.
+Bridge: https://www.bridge.xyz
+Echelon: https://echelon.market
+Axis: https://axis.to

@@ -58,6 +58,10 @@ description: The security research record of ret2basic.eth, including confirmed 
         <li class="selected-group">
           <div class="selected-heading">
             <h3>{{ client.name | escape }}</h3>
+            {% assign website = site.data.websites[client.name] %}
+            {% if website %}
+              <a class="project-site" href="{{ website | escape }}">{{ website | split: '//' | last | split: '/' | first | remove_first: 'www.' | escape | replace: '.', '<wbr>.' }}&nbsp;<span aria-hidden="true">↗</span></a>
+            {% endif %}
             {% assign client_audits = site.data.audits | where: 'project', client.name %}
             {% assign client_findings = 0 %}
             {% for audit in client_audits %}
