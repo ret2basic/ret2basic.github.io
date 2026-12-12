@@ -5,12 +5,54 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f6f3ea">
   <meta name="author" content="ret2basic.eth">
-  <meta name="description" content="{{ page.description | default: site.description | escape }}">
-  <meta name="readability-verification" content="QCzSs992GxmRYRKVpPeZ6LE2tS8aYKxsSSQKV8YM">
+  {% assign meta_desc = page.description | default: site.description %}
+  {% assign canonical_url = page.url | replace: 'index.html', '' | absolute_url %}
+  {% assign og_image_url = '/assets/og-card.png' | absolute_url %}
+  <meta name="description" content="{{ meta_desc | escape }}">
+  <link rel="canonical" href="{{ canonical_url }}">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="ret2basic.eth">
+  <meta property="og:title" content="{{ page.title | escape }}">
+  <meta property="og:description" content="{{ meta_desc | escape }}">
+  <meta property="og:url" content="{{ canonical_url }}">
+  <meta property="og:image" content="{{ og_image_url }}">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="ret2basic.eth — Multi-VM Web3 security research ledger">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@ret2basic">
+  <meta name="twitter:creator" content="@ret2basic">
+  <meta name="twitter:title" content="{{ page.title | escape }}">
+  <meta name="twitter:description" content="{{ meta_desc | escape }}">
+  <meta name="twitter:image" content="{{ og_image_url }}">
   <title>{{ page.title | escape }}</title>
   <link rel="icon" type="image/png" href="{{ '/assets/favicon.png' | relative_url }}">
   <link rel="stylesheet" href="{{ '/css/screen.css' | relative_url }}?v={{ site.time | date: '%s' }}">
   {% if page.layout == 'post' %}<link rel="stylesheet" href="{{ '/css/syntax.css' | relative_url }}">{% endif %}
+  {% if page.nav == 'overview' %}
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "ret2basic.eth",
+    "url": "https://ret2basic.me/",
+    "email": "mailto:ret2basiceth@gmail.com",
+    "jobTitle": "Independent Web3 Security Researcher",
+    "knowsAbout": ["Smart Contract Auditing", "EVM", "Solidity", "Move", "Aptos", "Sui", "Solana", "CosmWasm", "Rust", "revm", "Zero-Knowledge Proofs", "Circom", "FunC", "Daml"],
+    "founder": {
+      "@type": "Organization",
+      "name": "Taichi Audit",
+      "url": "https://taichiaudit.com/"
+    },
+    "sameAs": [
+      "https://x.com/ret2basic",
+      "https://github.com/ret2basic",
+      "https://immunefi.com/profile/ret2basic/",
+      "https://taichiaudit.com/"
+    ]
+  }
+  </script>
+  {% endif %}
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -22,22 +64,39 @@
       </a>
       <nav aria-label="Main navigation">
         <a href="{{ '/audits.html' | relative_url }}"{% if page.nav == 'audits' %} aria-current="page"{% endif %}>Audit archive</a>
-        <a href="mailto:ret2basiceth@gmail.com">Contact <span aria-hidden="true">↗</span></a>
+        <a href="#contact">Contact</a>
       </nav>
     </div>
   </header>
   <main id="main-content">
     {% if page.nav %}{{ content }}{% else %}<div class="sheet article-content">{{ content }}</div>{% endif %}
   </main>
-  <footer class="sheet colophon">
-    <a href="{{ '/' | relative_url }}" class="footer-name">ret<span>2</span>basic.eth</a>
+  <footer id="contact" class="sheet colophon">
+    <div class="colophon-lead">
+      <a href="{{ '/' | relative_url }}" class="footer-name">ret<span>2</span>basic.eth</a>
+      <p class="inquiry-line">Audit inquiries (solo or team): <a class="email-address" href="mailto:ret2basiceth@gmail.com">ret2basiceth@gmail.com</a> <button type="button" class="copy-btn" data-copy="ret2basiceth@gmail.com" hidden>Copy</button></p>
+    </div>
     <nav aria-label="Contact and external sites">
-      <a href="mailto:ret2basiceth@gmail.com">Email</a>
-      <a href="https://x.com/ret2basic">X / Twitter</a>
+      <a href="https://x.com/ret2basic">X / @ret2basic</a>
+      <a href="https://immunefi.com/profile/ret2basic/">Immunefi</a>
       <a href="https://github.com/ret2basic">GitHub</a>
       <a href="https://taichiaudit.com/">Taichi Audit</a>
     </nav>
   </footer>
-  {% if jekyll.environment == 'production' %}{% include analytics.html %}{% endif %}
+  <script>
+    (() => {
+      for (const btn of document.querySelectorAll('[data-copy]')) {
+        if (!navigator.clipboard) break;
+        btn.hidden = false;
+        const label = btn.textContent;
+        btn.addEventListener('click', () => {
+          navigator.clipboard.writeText(btn.dataset.copy).then(() => {
+            btn.textContent = 'Copied';
+            setTimeout(() => { btn.textContent = label; }, 1600);
+          });
+        });
+      }
+    })();
+  </script>
 </body>
 </html>

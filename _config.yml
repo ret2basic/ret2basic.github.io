@@ -1,6 +1,6 @@
 title: ret2basic.eth
-description: Web3 Security Researcher - Audit Reports, Portfolio, and CTF Writeups
-url: https://ret2basic.github.io
+description: Independent Web3 security researcher auditing across EVM, Move (Aptos & Sui), Solana, CosmWasm, Rust and ZK — Immunefi bug bounties, audit archive and competition record.
+url: https://ret2basic.me
 baseurl: ""
 
 markdown: kramdown
@@ -9,3 +9,9 @@ highlighter: rouge
 kramdown:
   input: GFM
   syntax_highlighter: rouge
+
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - README.md
+  - images/posts/pwn-adventure-3/README.md

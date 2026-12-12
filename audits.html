@@ -2,67 +2,78 @@
 layout: default
 nav: audits
 title: Audit archive — ret2basic.eth
-description: Audit engagements, recorded findings and public reports from ret2basic.eth’s security research.
+description: Full archive of 77 security audit engagements across EVM, Move, Solana, CosmWasm, Rust, ZK, FunC and Daml by ret2basic.eth.
 ---
 {% include record-totals.html %}
 <div class="sheet archive-body">
   <header class="archive-head">
     <div>
       <h1>Audit archive</h1>
-      <p>{{ audit_count }} engagements · {{ platforms.size }} platforms · {{ audit_years.last.name }}–{{ audit_years.first.name }}</p>
+      <p>{{ audit_count }} engagements · {{ platforms.size }} ecosystems · {{ public_report_count }} public links · {{ audit_years.last.name }}–{{ audit_years.first.name }}</p>
     </div>
     <div>
-      <h2>{{ finding_count }} recorded findings</h2>
+      <h2>{{ core_finding_count }} Critical–Medium findings ({{ finding_count }} total)</h2>
       {% include finding-legend.html %}
     </div>
   </header>
   <form id="archive-filters" class="archive-filters" aria-label="Filter audits" hidden>
     <div class="filter-field search-field">
       <label for="audit-search">Search audits</label>
-      <input id="audit-search" type="search" placeholder="Project, firm or protocol" aria-controls="audit-records">
+      <input id="audit-search" name="q" type="search" placeholder="Project, firm, stack or severity" aria-controls="audit-records">
     </div>
     <div class="filter-field">
-      <label for="audit-platform">Platform</label>
-      <select id="audit-platform" aria-controls="audit-records">
-        <option value="">All platforms</option>
+      <label for="audit-platform">Ecosystem</label>
+      <select id="audit-platform" name="platform" aria-controls="audit-records">
+        <option value="">All ecosystems</option>
+        {% for p_name in platform_order %}
+          {% assign p_items = site.data.audits | where: 'platform', p_name %}
+          {% if p_items.size > 0 %}
+            <option value="{{ p_name | escape }}">{{ p_name }} ({{ p_items.size }})</option>
+          {% endif %}
+        {% endfor %}
         {% for platform in platforms %}
-          <option value="{{ platform.name | escape }}">{{ platform.name }} ({{ platform.items.size }})</option>
+          {% unless platform_order contains platform.name %}
+            <option value="{{ platform.name | escape }}">{{ platform.name }} ({{ platform.items.size }})</option>
+          {% endunless %}
         {% endfor %}
       </select>
     </div>
     <div class="filter-field">
       <label for="audit-year">Year</label>
-      <select id="audit-year" aria-controls="audit-records">
+      <select id="audit-year" name="year" aria-controls="audit-records">
         <option value="">All years</option>
-        {% for year in audit_years %}<option value="{{ year.name }}">{{ year.name }}</option>{% endfor %}
+        {% for year in audit_years %}<option value="{{ year.name }}">{{ year.name }} ({{ year.items.size }})</option>{% endfor %}
       </select>
     </div>
-    <label class="check-field"><input id="public-only" type="checkbox" aria-controls="audit-records">Public links only</label>
+    <label class="check-field"><input id="public-only" name="public" type="checkbox" aria-controls="audit-records">Public links only ({{ public_report_count }})</label>
   </form>
   <div class="archive-status">
     <p role="status" id="result-count">{{ audit_count }} engagements</p>
-    <button id="clear-filters" type="button" hidden>Clear filters</button>
+    <div class="status-actions">
+      <button id="copy-view" type="button" hidden>Copy view link</button>
+      <button id="clear-filters" type="button" hidden>Clear filters</button>
+    </div>
   </div>
   <table id="audit-records" class="audit-table" role="table">
-    <caption class="sr-only">Audit engagements by project, platform, year, findings and public source</caption>
-    <thead><tr><th scope="col">Project</th><th scope="col">Platform</th><th scope="col">Year</th><th scope="col">Findings</th><th scope="col">Public link</th></tr></thead>
-    <tbody>
+    <caption class="sr-only">Audit engagements by project, ecosystem, year, findings and public source</caption>
+    <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Project</th><th role="columnheader" scope="col">Ecosystem</th><th role="columnheader" scope="col">Year</th><th role="columnheader" scope="col">Findings</th><th role="columnheader" scope="col">Public link</th></tr></thead>
+    <tbody role="rowgroup">
       {% assign ordered_audits = '' | split: '' %}
       {% for year in audit_years %}{% assign ordered_audits = ordered_audits | concat: year.items %}{% endfor %}
       {% assign undated_audits = site.data.audits | where_exp: 'audit', 'audit.year == nil' %}
       {% assign ordered_audits = ordered_audits | concat: undated_audits %}
       {% for audit in ordered_audits %}
         {% assign row_id = audit.platform | append: '-' | append: audit.project | slugify %}
-        <tr id="{{ audit.public_id | default: row_id | escape }}" data-platform="{{ audit.platform | escape }}" data-year="{{ audit.year }}">
-          <th scope="row" class="project-cell">
-            <strong>{{ audit.project | escape }}{% if audit.component %} · {{ audit.component | escape }}{% endif %}</strong>
+        <tr role="row" id="{{ audit.public_id | default: row_id | escape }}" data-platform="{{ audit.platform | escape }}" data-year="{{ audit.year }}">
+          <th role="rowheader" scope="row" class="project-cell">
+            <strong{% if audit.redacted %} class="redacted-project"{% endif %}>{{ audit.project | escape }}{% if audit.component %} · {{ audit.component | escape }}{% endif %}{% if audit.redacted %} <em class="nda-badge">NDA</em>{% endif %}</strong>
             <span>{% if audit.firm %}{{ audit.firm | escape }} · {% endif %}{{ audit.type | escape }}</span>
             {% if audit.detail %}<small>{{ audit.detail_label }} · {{ audit.detail | escape }}</small>{% endif %}
             {% if audit.rank %}<small>Contest finish #{{ audit.rank }}</small>{% endif %}
           </th>
-          <td class="platform-cell">{{ audit.platform | default: '—' }}</td>
-          <td class="year-cell">{{ audit.year | default: '—' }}</td>
-          <td class="findings-cell">
+          <td role="cell" class="platform-cell">{{ audit.platform | default: '—' }}</td>
+          <td role="cell" class="year-cell">{{ audit.year | default: '—' }}</td>
+          <td role="cell" class="findings-cell">
             {% if audit.findings_status %}<small>{{ audit.findings_status | escape }}</small>{% endif %}
             <div class="entry-findings">
               {% assign has_findings = false %}
@@ -75,9 +86,14 @@ description: Audit engagements, recorded findings and public reports from ret2ba
               {% unless has_findings %}<span class="unspecified">Unlisted</span>{% endunless %}
             </div>
           </td>
-          <td class="source-cell">
+          <td role="cell" class="source-cell">
             {% if audit.url %}
-              <a href="{{ audit.url | escape }}" aria-label="{{ audit.project | escape }} public {{ audit.link_type }}">{{ audit.link_type | capitalize }} <span aria-hidden="true">↗</span></a>
+              {% if audit.url contains '://' %}
+                {% assign public_href = audit.url %}
+              {% else %}
+                {% assign public_href = audit.url | relative_url %}
+              {% endif %}
+              <a href="{{ public_href | escape }}" aria-label="{{ audit.project | escape }} public {{ audit.link_type }}">{{ audit.link_type | capitalize }} <span aria-hidden="true">↗</span></a>
             {% else %}
               <span class="empty-source" aria-hidden="true">—</span><span class="sr-only">No public link listed</span>
             {% endif %}
@@ -92,7 +108,7 @@ description: Audit engagements, recorded findings and public reports from ret2ba
   </div>
   <section class="coverage" aria-labelledby="coverage-title">
     <h2 id="coverage-title">Protocol coverage</h2>
-    <p>AMMs and DEXs, bridges and L2s, lending, order books, liquid staking, vault strategies, yield trading, privacy protocols, ZK rollups, NFT platforms, perpetual futures, governance, real-world assets, leverage trading, deployment and blockchain infrastructure.</p>
+    <p>AMMs and DEXs, bridges and L2s, lending, order books, liquid staking, vault strategies, yield trading, privacy protocols, ZK rollups, NFT platforms, perpetual futures, governance, real-world assets, leverage trading, deployment and client/VM infrastructure.</p>
   </section>
 </div>
 <script src="{{ '/js/archives.js' | relative_url }}" defer></script>

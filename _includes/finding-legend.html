@@ -2,9 +2,10 @@
   {% for level in severity_levels %}
     {% assign level_count = 0 %}
     {% for record in site.data.audits %}{% assign level_count = level_count | plus: record[level] %}{% endfor %}
-    <div>
-      <dt>{{ level | capitalize }}</dt>
+    <div{% if level == 'low' or level == 'informational' %} class="minor-severity"{% endif %}>
+      <dt>{% if level == 'informational' %}Info{% else %}{{ level | capitalize }}{% endif %}</dt>
       <dd>{{ level_count }}</dd>
     </div>
   {% endfor %}
 </dl>
+<p class="legend-note">Critical–Medium ({{ core_finding_count }}) tracked across all {{ audit_count }} engagements; Low &amp; Info recorded on select full reports. Row-level labels in the archive distinguish team totals and pending triage.</p>

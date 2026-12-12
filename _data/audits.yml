@@ -336,6 +336,7 @@
   medium: 1
 
 - project: Yield Basis DAO
+  component: Governance & fee distribution
   firm: yAudit Fellowship Block 7
   year: 2025
   platform: EVM
@@ -345,6 +346,7 @@
   medium: 4
   url: https://reports.electisec.com/2025-07-YieldBasis-Update
   link_type: report
+  featured: 12
 
 - project: Centrifuge V3
   firm: yAudit Fellowship Block 7
@@ -514,7 +516,7 @@
   platform: EVM
   type: Reward Distribution
   medium: 2
-  url: https://github.com/ret2basic/ret2basic.github.io/blob/main/assets/RewardStation.pdf
+  url: /assets/RewardStation.pdf
   link_type: report
 
 - project: Lazyotter
@@ -536,17 +538,17 @@
   medium: 4
 
 - project: Taiko
+  component: Bridge and SGX proofs
   firm: Sigma Prime
   year: 2024
   platform: EVM
   type: Ethereum-equivalent ZK Rollup
-  detail_label: Focus
-  detail: Bridge and SGX Proofs
   critical: 3
   high: 5
   medium: 7
   url: https://github.com/sigp/public-audits/blob/master/reports/taiko/review.pdf
   link_type: report
+  featured: 11
 
 - project: reNFT
   firm: Code4rena
@@ -609,17 +611,17 @@
   link_type: report
 
 - project: Reth
+  component: Execution client, revm & ECIES
   firm: Sigma Prime
   year: 2024
   platform: Rust
   type: Rust Ethereum Implementation
-  detail_label: Focus
-  detail: ECIES lib, revm, consensus bugs
   critical: 4
   high: 6
   medium: 8
   url: https://github.com/sigp/public-audits/blob/master/reports/reth/review.pdf
   link_type: report
+  featured: 10
 
 - project: Venus Prime
   firm: Code4rena
@@ -661,7 +663,8 @@
   high: 3
   medium: 13
 
-- project: '---redacted---'
+- project: Private client
+  redacted: true
   public_id: private-audit-a
   year: 2026
   platform: EVM
@@ -671,7 +674,8 @@
   low: 7
   informational: 10
 
-- project: '---redacted---'
+- project: Private client
+  redacted: true
   public_id: private-audit-b
   year: 2026
   platform: EVM
@@ -680,7 +684,8 @@
   medium: 3
   low: 1
 
-- project: '---redacted---'
+- project: Private client
+  redacted: true
   public_id: private-audit-c
   year: 2026
   platform: ZK

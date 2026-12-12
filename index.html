@@ -1,8 +1,8 @@
 ---
 layout: default
 nav: overview
-title: ret2basic.eth — Security research
-description: The security research record of ret2basic.eth, including confirmed Immunefi reports, audit engagements and competition results.
+title: ret2basic.eth — Multi-VM Web3 security research
+description: Security research record of ret2basic.eth across EVM, Move (Aptos & Sui), Solana, CosmWasm, Rust and ZK — 22 confirmed Immunefi reports, 77 audit engagements and competition results.
 ---
 {% include record-totals.html %}
 {% assign bounty_count = 0 %}
@@ -14,9 +14,9 @@ description: The security research record of ret2basic.eth, including confirmed 
 <div class="sheet">
   <header class="letterhead">
     <h1>ret<span class="return-two">2</span>basic<span class="suffix">.eth</span></h1>
-    <p>Independent Web3 auditor since 2023.<br>
+    <p>EVM, Move, Solana, CosmWasm, Rust &amp; ZK security.<br>
       Founder of <a href="https://taichiaudit.com/">Taichi Audit</a>.<br>
-      Security researcher at <a href="https://www.zenith.security/">Zenith</a>, <a href="https://plainshift.io/">Plainshift</a> and <a href="https://yaudit.dev/">yAudit</a>.</p>
+      Researcher at <a href="https://www.zenith.security/">Zenith</a>, <a href="https://plainshift.io/">Plainshift</a> and <a href="https://yaudit.dev/">yAudit</a>.</p>
   </header>
 
   <section id="immunefi" class="register-section bounty-section" aria-labelledby="immunefi-title">
@@ -49,8 +49,11 @@ description: The security research record of ret2basic.eth, including confirmed 
   <section id="selected-audits" class="register-section selected-section" aria-labelledby="selected-title">
     <div class="section-rail">
       <h2 id="selected-title">Selected audits</h2>
-      <p>{{ audit_count }} career engagements.</p>
-      <a class="evidence-link" href="{{ '/audits.html' | relative_url }}">Full audit archive <span aria-hidden="true">→</span></a>
+      <p>{{ audit_count }} career engagements across {{ platforms.size }} ecosystems.</p>
+      <div class="rail-links">
+        <a class="evidence-link" href="{{ '/audits.html' | relative_url }}">Full audit archive <span aria-hidden="true">→</span></a>
+        <a class="evidence-link secondary-link" href="{{ '/audits.html?public=1' | relative_url }}">{{ public_report_count }} public reports <span aria-hidden="true">→</span></a>
+      </div>
     </div>
     {% assign selected_projects = site.data.audits | where_exp: 'audit', 'audit.featured' | sort: 'featured' | group_by: 'project' %}
     <ol class="selected-list">
@@ -74,14 +77,21 @@ description: The security research record of ret2basic.eth, including confirmed 
               {% assign row_id = audit.platform | append: '-' | append: audit.project | slugify %}
               {% assign row_id = audit.public_id | default: row_id %}
               {% assign record_url = '/audits.html' | relative_url | append: '#' | append: row_id %}
+              {% if audit.url contains '://' %}
+                {% assign target_url = audit.url %}
+              {% elsif audit.url %}
+                {% assign target_url = audit.url | relative_url %}
+              {% else %}
+                {% assign target_url = record_url %}
+              {% endif %}
               <li>
-                <a href="{{ audit.url | default: record_url | escape }}" class="component-link">
+                <a href="{{ target_url | escape }}" class="component-link">
                   <span class="sr-only">{{ audit.project | escape }} · </span>{{ audit.component | default: audit.type | escape }}&nbsp;<span aria-hidden="true">{% if audit.url %}↗{% else %}→{% endif %}</span>
                 </a>
-                <p class="selected-source">{{ audit.firm | escape }} · {{ audit.year }}</p>
+                <p class="selected-source">{{ audit.platform | escape }} · {{ audit.firm | escape }} · {{ audit.year }}{% if audit.url %} · <span class="public-pill">Public {{ audit.link_type | default: 'report' | escape }}</span>{% endif %}</p>
                 <p class="selected-findings">
                   <span class="sr-only">Findings</span>
-                  {% for level in severity_levels %}{% if audit[level] %}<span>{{ audit[level] }} {{ level }}</span>{% endif %}{% endfor %}
+                  {% for level in severity_levels %}{% if audit[level] %}<span{% if level == 'critical' %} class="critical-tag"{% endif %}>{{ audit[level] }} {{ level }}</span>{% endif %}{% endfor %}
                 </p>
               </li>
             {% endfor %}
@@ -93,10 +103,28 @@ description: The security research record of ret2basic.eth, including confirmed 
 
   <section id="findings" class="register-section totals-section" aria-labelledby="findings-title">
     <div class="section-rail">
-      <h2 id="findings-title">Audit findings</h2>
-      <p>{{ finding_count }} recorded across the archive.</p>
+      <h2 id="findings-title">Audit record</h2>
+      <p>{{ core_finding_count }} Critical–Medium findings ({{ finding_count }} total recorded).</p>
     </div>
-    {% include finding-legend.html %}
+    <div class="totals-body">
+      {% include finding-legend.html %}
+      <div class="ecosystem-block">
+        <h3 class="sub-ledger-label">Engagements by ecosystem</h3>
+        <ul class="ecosystem-ledger" aria-label="Filter archive by ecosystem">
+          {% for p_name in platform_order %}
+            {% assign p_items = site.data.audits | where: 'platform', p_name %}
+            {% if p_items.size > 0 %}
+              <li><a href="{{ '/audits.html' | relative_url }}?platform={{ p_name | url_encode }}"><span>{{ p_name }}</span><b>{{ p_items.size }}</b></a></li>
+            {% endif %}
+          {% endfor %}
+          {% for platform in platforms %}
+            {% unless platform_order contains platform.name %}
+              <li><a href="{{ '/audits.html' | relative_url }}?platform={{ platform.name | url_encode }}"><span>{{ platform.name }}</span><b>{{ platform.items.size }}</b></a></li>
+            {% endunless %}
+          {% endfor %}
+        </ul>
+      </div>
+    </div>
   </section>
 
   <section id="rankings" class="register-section" aria-labelledby="results-title">
@@ -109,7 +137,11 @@ description: The security research record of ret2basic.eth, including confirmed 
         <ul class="placing-list">
           {% assign ranked_audits = site.data.audits | where_exp: 'audit', 'audit.rank' | sort: 'rank' %}
           {% for audit in ranked_audits %}
-            <li><span>{{ audit.project }}<small>{{ audit.firm }} · {{ audit.year }}</small></span><b>#{{ audit.rank }}</b></li>
+            {% assign row_id = audit.platform | append: '-' | append: audit.project | slugify %}
+            {% assign row_id = audit.public_id | default: row_id %}
+            {% assign contest_url = audit.url | default: nil %}
+            {% unless contest_url %}{% assign contest_url = '/audits.html' | relative_url | append: '#' | append: row_id %}{% endunless %}
+            <li><span><a href="{{ contest_url | escape }}">{{ audit.project | escape }}</a><small>{{ audit.platform | escape }} · {{ audit.firm | escape }} · {{ audit.year }}</small></span><b>#{{ audit.rank }}</b></li>
           {% endfor %}
         </ul>
       </div>
@@ -143,27 +175,26 @@ description: The security research record of ret2basic.eth, including confirmed 
     <div class="background">
       <h3>Experience</h3>
       <ul>
-        <li><strong>Independent security researcher</strong> · January 2023–present. Founder of <a href="https://taichiaudit.com/">Taichi Audit</a> and core member of <a href="https://defihacklabs.io/">DeFiHackLabs</a>. Researcher with <a href="https://www.zenith.security/">Zenith</a>, <a href="https://plainshift.io/">Plainshift</a> and <a href="https://yaudit.dev/">yAudit</a>.</li>
-        <li><strong>zksecurity</strong> · Security engineering intern, August–November 2024. Reviewed Solidity and Circom for Hinkal and reproduced around 30 historical Circom bugs for <a href="https://github.com/zksecurity/zkbugs">zkbugs</a>.</li>
-        <li><strong>Sigma Prime</strong> · Security engineering intern, January–April 2024. Reviewed Taiko’s bridge and SGX proofs. Worked on ECIES, revm and consensus in Reth, including two networking findings. Helped escalate an EigenDA finding to critical during the EigenLayer audit.</li>
+        <li><strong>Independent security researcher</strong> · January 2023–present. Smart contract, VM and protocol reviews across EVM, Move (Aptos &amp; Sui), Solana, CosmWasm, Rust, FunC and Daml. Core member of <a href="https://defihacklabs.io/">DeFiHackLabs</a>.</li>
+        <li><strong>zksecurity</strong> · Security engineering intern, August–November 2024. Audited Solidity contracts and Circom circuits for <a href="https://reports.zksecurity.xyz/reports/hinkal-audit/">Hinkal</a> and built reproducible PoCs for ~30 historical Circom vulnerabilities in <a href="https://github.com/zksecurity/zkbugs">zkbugs</a>.</li>
+        <li><strong>Sigma Prime</strong> · Security engineering intern, January–April 2024. Reviewed <a href="https://github.com/sigp/public-audits/blob/master/reports/taiko/review.pdf">Taiko</a>’s bridge and SGX proofs, audited ECIES, <code>revm</code> and consensus in <a href="https://github.com/sigp/public-audits/blob/master/reports/reth/review.pdf">Reth</a> (finding two p2p networking bugs), and helped escalate an EigenDA elliptic-curve finding to critical during the EigenLayer audit.</li>
       </ul>
       <h3>Security certifications</h3>
       <ul class="certifications">
         <li>Offensive Security Certified Professional (OSCP)</li>
+        <li>eLearnSecurity Certified eXploit Developer (eCXD)</li>
         <li>Certified Red Team Operator (CRTO)</li>
         <li>Certified Red Team Professional (CRTP)</li>
         <li>eLearnSecurity Web Application Penetration Tester eXtreme (eWPTX)</li>
         <li>eLearnSecurity Certified Professional Penetration Tester (eCPPT)</li>
-        <li>eLearnSecurity Certified eXploit Developer (eCXD)</li>
         <li>eLearnSecurity Enterprise Defense Administrator (eEDA)</li>
       </ul>
-      <h3>Projects and writing</h3>
+      <h3>Open-source and writing</h3>
       <ul>
-        <li><a href="https://github.com/ret2basic/Groth16">Groth16</a> · A Python implementation from scratch</li>
-        <li><a href="https://github.com/ret2basic/nand2tetris">nand2tetris</a> · A modern computer simulation</li>
-        <li><a href="https://ret2basic.gitbook.io/ctfwriteup">CTF writeups</a></li>
-        <li><a href="https://taichiaudit.com/">Taichi Audit</a></li>
-        <li><a href="https://github.com/zksecurity/zkbugs">zkbugs</a> · A collection of historical Circom bugs</li>
+        <li><a href="{{ '/audits.html?public=1' | relative_url }}">Public audit reports</a> · {{ public_report_count }} published security reviews and contest records</li>
+        <li><a href="https://ret2basic.gitbook.io/ctfwriteup">CTF writeups</a> · Smart contract, cryptography and binary exploitation notes</li>
+        <li><a href="https://github.com/ret2basic/Groth16">Groth16</a> · Pure Python zk-SNARK proving system implemented from scratch</li>
+        <li><a href="https://github.com/ret2basic/nand2tetris">nand2tetris</a> · Hardware-to-compiler computer architecture simulation</li>
       </ul>
     </div>
   </section>

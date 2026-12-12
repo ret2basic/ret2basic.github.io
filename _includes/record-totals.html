@@ -1,10 +1,18 @@
 {% assign audit_count = site.data.audits.size %}
 {% assign severity_levels = 'critical,high,medium,low,informational' | split: ',' %}
+{% assign core_severity_levels = 'critical,high,medium' | split: ',' %}
 {% assign finding_count = 0 %}
+{% assign core_finding_count = 0 %}
+{% assign public_report_count = 0 %}
 {% for record in site.data.audits %}
+  {% if record.url %}{% assign public_report_count = public_report_count | plus: 1 %}{% endif %}
   {% for level in severity_levels %}
     {% assign finding_count = finding_count | plus: record[level] %}
   {% endfor %}
+  {% for level in core_severity_levels %}
+    {% assign core_finding_count = core_finding_count | plus: record[level] %}
+  {% endfor %}
 {% endfor %}
+{% assign platform_order = 'EVM,Move,Solana,CosmWasm,Rust,ZK,FunC,Daml' | split: ',' %}
 {% assign platforms = site.data.audits | where_exp: 'audit', 'audit.platform' | group_by: 'platform' | sort: 'name' %}
 {% assign audit_years = site.data.audits | where_exp: 'audit', 'audit.year' | group_by: 'year' | sort: 'name' | reverse %}
